@@ -59,18 +59,20 @@ the final checkpoint is saved to `exps/stomp/stomp_<id>/models/model_final_ep30.
 
 ## PolypDiag fine-tuning
 
-Prepare the [PolypDiag videos and splits](data/README.md#polypdiag) and
-[pretrained weights](docs/stomp-pretrained.md). In
-[finetune.yaml](configs/methods_eval/polypdiag/stomp/finetune.yaml), set
-`method_eval.pretrain_dir` to the directory containing `models/`.
-For a checkpoint at `exps/stomp/paper/models/model_final_ep30.pth`,
-use `exps/stomp/paper`.
+Prepare the [PolypDiag videos and splits](data/README.md#polypdiag).
+Download the [STOMP checkpoint](https://github.com/NilleSnille/STOMP/releases/download/stomp-ep30/model_final_ep30.pth)
+and save it at `exps/stomp/pretrained/models/model_final_ep30.pth`.
+The default configuration loads it automatically.
 
 ```bash
 torchrun --standalone --nproc_per_node=1 \
   -m drivers.downstream.polypdiag.main_eval_polypdiag \
   --fname configs/methods_eval/polypdiag/stomp/finetune.yaml
 ```
+
+To use your own pretraining run, set `method_eval.pretrain_dir` in
+[finetune.yaml](configs/methods_eval/polypdiag/stomp/finetune.yaml) to
+`exps/stomp/stomp_<id>`.
 
 Fine-tuning runs for 20 epochs per seed (0, 1 and 2). The results file
 `<pretrain_dir>/polypdiag/finetuned/<id>/logs/test_result.csv` reports

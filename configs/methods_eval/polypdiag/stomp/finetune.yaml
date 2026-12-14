@@ -6,7 +6,7 @@ method_eval:
   finetune: true
   normalize: false
   validation_freq: 0
-  pretrain_dir: exps/stomp/RUN_ID
+  pretrain_dir: exps/stomp/pretrained
 optimizer:
   name: adam
   max_epochs: 20

@@ -10,13 +10,13 @@ encoder and trains a new classifier.
 
 ## Use the checkpoint
 
-Check [STOMP releases](https://github.com/NilleSnille/STOMP/releases) for
-`model_final_ep30.pth` (1.20 GB). 
+From the repository root, download the [epoch 30 checkpoint](https://github.com/NilleSnille/STOMP/releases/tag/stomp-ep30)
+(1.20 GB) to the default location and verify its checksum.
 
-Save it at `exps/stomp/paper/models/model_final_ep30.pth` and verify the download
-from the repository root.
 ```bash
-sha256sum exps/stomp/paper/models/model_final_ep30.pth
+curl -fL --create-dirs -o exps/stomp/pretrained/models/model_final_ep30.pth \
+  https://github.com/NilleSnille/STOMP/releases/download/stomp-ep30/model_final_ep30.pth
+sha256sum exps/stomp/pretrained/models/model_final_ep30.pth
 ```
 
 Expected SHA-256
@@ -25,7 +25,6 @@ Expected SHA-256
 61c84923c08140db54de04a4ba5c516e9f31d6b75198693b843c385d283f3433
 ```
 
-For PolypDiag, set `method_eval.pretrain_dir` to `exps/stomp/paper` in
-[finetune.yaml](../configs/methods_eval/polypdiag/stomp/finetune.yaml). 
-
-The loader prints `unknown parameter group` for weights outside the encoder (this is intentional). Look for `All keys matched successfully` to confirm that the encoder loaded.
+Run [PolypDiag fine-tuning](../README.md#polypdiag-fine-tuning) with the default
+configuration. The loader prints `unknown parameter group` for weights outside
+the encoder. Look for `All keys matched successfully` to confirm the encoder loaded.
