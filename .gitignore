@@ -1,0 +1,27 @@
+.*.swp
+.*.swo
+*.nfs*
+*.so
+*__pycache__*
+.python-version
+
+# vscode
+.vscode/
+
+# exlude build
+build
+
+# exclude SLURM results and scripts
+*jobs
+SLURM
+
+# exclude pretrained weights
+*pretrained_weights
+
+*exps
+
+# exclude debugging
+*debug/
+
+# exlude checkpoints
+*.pth

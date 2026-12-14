@@ -1,0 +1,179 @@
+meta:
+  seed: 0
+  ckpt_freq: 0
+method_eval:
+  name: base_linear
+  finetune: true
+  normalize: false
+  validation_freq: 0
+  pretrain_dir: exps/stomp/RUN_ID
+optimizer:
+  name: adam
+  max_epochs: 20
+  batch_size: 4
+  lr: 0.001
+  weight_decay: 0.0
+  exclude_bias_n_norm_wd: false
+  clip_grad: -1.0
+  clip_grad_local: true
+  scale_lr_linear: true
+  backbone_lr_scale: 1.0
+  backbone_wd_scale: 1.0
+  betas:
+  - 0.9
+  - 0.999
+  eps: 1.0e-08
+  amsgrad: false
+lr_scheduler:
+  name: cosine
+  interval: step
+  lr_decay_steps: null
+  end_lr: 0.0
+  warmup_start_lr: -1.0
+  warmup_epochs: 0.0
+wd_scheduler:
+  name: constant
+  interval: step
+  wd_decay_steps: null
+performance:
+  disable_channel_last: true
+  num_workers: 4
+  sync_batchnorm: false
+  precision: '32'
+dataset_train:
+  name: polypdiag
+  root: data/downstream/polypdiag
+  split: train
+  num_classes: 2
+  normalization:
+    mean:
+    - 0.45
+    - 0.45
+    - 0.45
+    std:
+    - 0.225
+    - 0.225
+    - 0.225
+  with_index: false
+  inference_batch_size: null
+  mode: train
+  num_clips_from_video: 1
+  num_crops_from_clip: 1
+  num_frames_from_crop: 8
+  sampling_rate: 8
+  target_fps: 30.0
+  multithread_decode: false
+  decoding_backend: pyav
+  num_retries: 10
+augmentation_train:
+  stage_type: training
+  modality: video
+  views:
+    0:
+      is_small: false
+      num_crops: 1
+      temporal:
+        T: 8
+        offset:
+          start_offset: 0
+          end_offset: 0
+        random: null
+      resize: null
+      center_crop: null
+      rrc: null
+      random_short_side_scale_jitter:
+        min_size: 256
+        max_size: 320
+        inverse_uniform_sampling: false
+      random_crop:
+        size: 224
+      horizontal_flip:
+        prob: 0.5
+      color_jitter: null
+      grayscale: null
+      gaussian_blur: null
+      solarization: null
+      equalization: null
+      color_normalize: null
+backbone:
+  name: dropped_dst_vit
+  arch_kwargs:
+    img_size:
+    - 224
+    - 224
+    patch_size:
+    - 16
+    - 16
+    in_chans: 3
+    embed_dim: 768
+    depth: 12
+    num_heads: 12
+    num_cls_tokens: 1
+    mlp_ratio: 4.0
+    qkv_bias: true
+    qk_scale: null
+    feat_drop_p: 0.0
+    attn_drop_p: 0.0
+    path_drop_p: 0.0
+    dropout_p: 0.0
+    act_layer: gelu
+    norm_layer: layernorm
+    num_frames: 8
+    interpolation_mode_space: bilinear
+    interpolation_mode_time: linear
+  pretrained_kwargs:
+    pretrain_method: generic
+    path: ${method_eval.pretrain_dir}/models/model_final_ep30.pth
+dataset_eval:
+  name: polypdiag
+  root: data/downstream/polypdiag
+  split: test
+  num_classes: 2
+  normalization:
+    mean:
+    - 0.45
+    - 0.45
+    - 0.45
+    std:
+    - 0.225
+    - 0.225
+    - 0.225
+  with_index: false
+  inference_batch_size: 4
+  mode: val
+  num_clips_from_video: 10
+  num_crops_from_clip: 1
+  num_frames_from_crop: 8
+  sampling_rate: 8
+  target_fps: 30.0
+  multithread_decode: false
+  decoding_backend: pyav
+  num_retries: 10
+augmentation_eval:
+  stage_type: validation
+  modality: video
+  views:
+    0:
+      is_small: false
+      num_crops: 1
+      temporal:
+        T: 8
+        offset:
+          start_offset: 0
+          end_offset: 0
+        random: null
+      resize: null
+      center_crop: null
+      rrc: null
+      random_short_side_scale_jitter:
+        min_size: 256
+        max_size: 256
+        inverse_uniform_sampling: false
+      random_crop: null
+      horizontal_flip: null
+      color_jitter: null
+      grayscale: null
+      gaussian_blur: null
+      solarization: null
+      equalization: null
+      color_normalize: null
